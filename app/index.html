@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>National Statistics Explorer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">Σ</div>
+    <div>
+      <h1>National Statistics Explorer</h1>
+      <p>Compare countries by population, economy and wellbeing.</p>
+    </div>
+  </div>
+  <label class="metric-pick">
+    Rank by
+    <select id="metric" aria-label="Ranking metric">
+      <option value="population">Population</option>
+      <option value="gdp">GDP (USD)</option>
+      <option value="gdpPerCapita">GDP per capita</option>
+      <option value="lifeExpectancy">Life expectancy</option>
+      <option value="area">Land area</option>
+    </select>
+  </label>
+</header>
+
+<main>
+  <section class="cards" aria-label="Highlights">
+    <article class="card"><span class="label">Countries</span><strong id="h-count">–</strong><small>in this dataset</small></article>
+    <article class="card"><span class="label">Largest population</span><strong id="h-pop">–</strong><small id="h-pop-note"></small></article>
+    <article class="card"><span class="label">Highest GDP per capita</span><strong id="h-gdp">–</strong><small id="h-gdp-note"></small></article>
+    <article class="card"><span class="label">Longest life expectancy</span><strong id="h-life">–</strong><small id="h-life-note"></small></article>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 id="chart-title">Population by country</h2>
+        <span class="note">Top 10</span>
+      </div>
+      <div id="chart"></div>
+    </div>
+    <div class="panel" id="detail">
+      <div class="panel-head"><h2 id="d-name">Select a country</h2><span id="d-region" class="note"></span></div>
+      <dl class="facts" id="d-facts"></dl>
+      <p class="note" id="d-note">Click any row or bar to see its profile. Tick “compare” to pin countries side by side.</p>
+      <h3 class="sub">Comparison</h3>
+      <div id="compare"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>All countries</h2>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search country" aria-label="Search country">
+        <select id="region" aria-label="Filter by region">
+          <option value="">All regions</option>
+        </select>
+      </div>
+    </div>
+    <table class="stats">
+      <thead>
+        <tr>
+          <th data-key="name">Country</th>
+          <th data-key="population" class="num">Population</th>
+          <th data-key="gdp" class="num">GDP</th>
+          <th data-key="gdpPerCapita" class="num">GDP / capita</th>
+          <th data-key="lifeExpectancy" class="num">Life exp.</th>
+          <th data-key="area" class="num">Area km²</th>
+          <th>Compare</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <p id="empty" class="note" hidden>No country matches.</p>
+  </section>
+</main>
+
+<footer><p>Figures are rounded public estimates for 2024–2025, compiled for exploration.</p></footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
